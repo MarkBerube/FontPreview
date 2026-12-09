@@ -3,12 +3,19 @@ import type { CanvasTheme, FontCategory, MyFontFamily, RenderSettings } from '..
 export const MYFONTS_BESTSELLERS_URL = 'https://www.myfonts.com/collections/best-seller';
 
 export const FONT_CATEGORIES: ReadonlyArray<{ id: 'all' | FontCategory; label: string }> = [
-  { id: 'all', label: 'All Best Sellers' },
+  { id: 'all', label: 'All' },
   { id: 'grotesque', label: 'Grotesque' },
   { id: 'geometric', label: 'Geometric' },
   { id: 'humanist', label: 'Humanist' },
   { id: 'serif', label: 'Serif' },
-  { id: 'display', label: 'Display & Script' },
+  { id: 'display', label: 'Display' },
+];
+
+export const QUICK_PHRASES: ReadonlyArray<{ label: string; text: string }> = [
+  { label: 'Alphabet', text: 'Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj' },
+  { label: 'Numerals', text: '0123456789 · $48.90 · 100%' },
+  { label: 'Hamburgefonts', text: 'Hamburgefontsiv 1968' },
+  { label: 'Diacritics', text: 'Crème Brûlée · Façade · Über' },
 ];
 
 /**

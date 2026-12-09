@@ -8,6 +8,13 @@ build/
 # Testing & coverage
 coverage/
 
+# Impeccable runtime & local hook artifacts
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
+.gemini/
+
 # Environment
 .env
 .env.local

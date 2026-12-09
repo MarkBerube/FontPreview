@@ -1,4 +1,5 @@
 import type { CanvasTheme, CanvasThemeId } from '../../types/font';
+import { PlusIcon } from '../Icons/Icons';
 import './ColorSelector.css';
 
 export interface ColorSwatch {
@@ -26,23 +27,23 @@ export function ColorSelector({
   const normalizedSelected = selectedColor.toLowerCase();
 
   return (
-    <div className="color-selector">
-      <div className="color-selector__group">
-        <div className="color-selector__label-row">
-          <span className="color-selector__label">Ink Color</span>
-          <span className="color-selector__hex" data-testid="selected-color-hex">
+    <div className="ink-bar">
+      <div className="ink-bar__section">
+        <div className="ink-bar__head">
+          <span className="ink-bar__label">Ink Color</span>
+          <span className="ink-bar__hex tabular" data-testid="selected-color-hex">
             {selectedColor.toUpperCase()}
           </span>
         </div>
 
-        <div className="color-selector__swatches" role="group" aria-label="Ink color presets">
+        <div className="ink-bar__swatches" role="group" aria-label="Ink color presets">
           {swatches.map((swatch) => {
             const isSelected = swatch.hex.toLowerCase() === normalizedSelected;
             return (
               <button
                 key={swatch.hex}
                 type="button"
-                className={`color-swatch ${isSelected ? 'color-swatch--active' : ''}`}
+                className={`ink-well ${isSelected ? 'ink-well--active' : ''}`}
                 style={{ backgroundColor: swatch.hex }}
                 aria-label={`${swatch.name} (${swatch.hex})`}
                 aria-pressed={isSelected}
@@ -52,7 +53,7 @@ export function ColorSelector({
             );
           })}
 
-          <label className="color-picker-btn" title="Pick a custom ink color">
+          <label className="ink-custom" title="Pick a custom ink color">
             <span className="sr-only">Custom ink color</span>
             <input
               type="color"
@@ -60,35 +61,36 @@ export function ColorSelector({
               value={selectedColor}
               onChange={(event) => onColorChange(event.target.value)}
             />
-            <span aria-hidden="true" className="color-picker-btn__icon">
-              +
-            </span>
+            <PlusIcon width={13} height={13} className="ink-custom__icon" />
           </label>
         </div>
       </div>
 
-      <div className="color-selector__group">
-        <span className="color-selector__label">Canvas Surface</span>
-        <div className="theme-selector" role="group" aria-label="Canvas background theme">
+      <div className="ink-bar__section ink-bar__section--surfaces">
+        <span className="ink-bar__label">Proofing Surface</span>
+        <div className="surface-grid" role="group" aria-label="Canvas background theme">
           {themes.map((theme) => {
             const isSelected = theme.id === selectedThemeId;
             return (
               <button
                 key={theme.id}
                 type="button"
-                className={`theme-chip ${isSelected ? 'theme-chip--active' : ''}`}
+                className={`surface-btn ${isSelected ? 'surface-btn--active' : ''}`}
                 aria-pressed={isSelected}
                 onClick={() => onThemeChange(theme.id)}
               >
                 <span
-                  className="theme-chip__dot"
+                  className="surface-btn__swatch"
                   style={{
                     backgroundColor: theme.background,
                     borderColor: theme.border,
+                    color: theme.defaultText,
                   }}
                   aria-hidden="true"
-                />
-                {theme.label}
+                >
+                  A
+                </span>
+                <span>{theme.label}</span>
               </button>
             );
           })}
