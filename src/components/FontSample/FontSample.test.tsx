@@ -21,8 +21,9 @@ describe('FontSample', () => {
     );
 
     expect(screen.getByRole('heading', { name: sampleFont.name })).toBeInTheDocument();
-    expect(screen.getByText(`#${sampleFont.bestsellerRank}`)).toBeInTheDocument();
-    expect(screen.getByText(/Linotype · 59 styles/)).toBeInTheDocument();
+    expect(screen.getByText('#01')).toBeInTheDocument();
+    expect(screen.getByText(/Linotype/)).toBeInTheDocument();
+    expect(screen.getByText(/59 styles/)).toBeInTheDocument();
     expect(screen.getByText(/AAA/)).toBeInTheDocument();
 
     const link = screen.getByRole('link', { name: /MyFonts/i });
@@ -75,7 +76,7 @@ describe('FontSample', () => {
     const img = screen.getByRole('img');
     fireEvent.error(img);
 
-    expect(screen.getByRole('alert')).toHaveTextContent(/Unable to load/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/MyFonts renderer did not respond/i);
 
     await user.click(screen.getByRole('button', { name: /Retry render/i }));
 
@@ -107,5 +108,34 @@ describe('FontSample', () => {
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain(`id=${sampleFont.id}`);
     expect(screen.getByRole('button', { name: /Copied URL!/i })).toBeInTheDocument();
+  });
+
+  it('wires prev/next font steppers and pin toggle button', async () => {
+    const user = userEvent.setup();
+    const onPrevFont = vi.fn();
+    const onNextFont = vi.fn();
+    const onTogglePin = vi.fn();
+
+    render(
+      <FontSample
+        font={sampleFont}
+        text="Step test"
+        color="#0f172a"
+        canvasTheme={lightTheme}
+        settings={DEFAULT_RENDER_SETTINGS}
+        isPinned={false}
+        onTogglePin={onTogglePin}
+        onPrevFont={onPrevFont}
+        onNextFont={onNextFont}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Previous typeface/i }));
+    await user.click(screen.getByRole('button', { name: /Next typeface/i }));
+    await user.click(screen.getByRole('button', { name: /^Pin$/i }));
+
+    expect(onPrevFont).toHaveBeenCalledTimes(1);
+    expect(onNextFont).toHaveBeenCalledTimes(1);
+    expect(onTogglePin).toHaveBeenCalledTimes(1);
   });
 });

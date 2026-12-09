@@ -63,7 +63,7 @@ export function buildMyFontsSampleUrl(options: MyFontsRenderOptions): string {
 export function buildMyFontsCardUrl(
   id: string,
   label: string,
-  foreground = '#0f172a',
+  foreground = '#121622',
   background = '#ffffff',
   apiUrl = MYFONTS_RENDER_API_URL,
 ): string {
@@ -71,11 +71,11 @@ export function buildMyFontsCardUrl(
     apiUrl,
     id,
     text: label,
-    fontSize: 30,
-    width: 340,
+    fontSize: 28,
+    width: 440,
     foreground,
     background,
-    renderMode: 'pc',
+    renderMode: 's',
     scale: 2,
   });
 }

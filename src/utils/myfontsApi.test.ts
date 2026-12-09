@@ -78,14 +78,15 @@ describe('myfontsApi', () => {
   });
 
   describe('buildMyFontsCardUrl', () => {
-    it('builds a compact card specimen URL', () => {
+    it('builds a single-line compact card specimen URL', () => {
       const url = buildMyFontsCardUrl('f61f0f6c1a49b0a5de663832e93592cf', 'Neue Helvetica');
       const parsed = new URL(url);
 
       expect(parsed.searchParams.get('id')).toBe('f61f0f6c1a49b0a5de663832e93592cf');
       expect(parsed.searchParams.get('rt')).toBe('Neue Helvetica');
-      expect(parsed.searchParams.get('rs')).toBe('30');
-      expect(parsed.searchParams.get('w')).toBe('340');
+      expect(parsed.searchParams.get('rs')).toBe('28');
+      expect(parsed.searchParams.get('w')).toBe('440');
+      expect(parsed.searchParams.get('t')).toBe('s');
       expect(parsed.searchParams.get('sc')).toBe('2');
     });
   });

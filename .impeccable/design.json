@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T07:45:00Z",
+  "title": "Design System: FontPreview",
+  "extensions": {
+    "colorMeta": {
+      "foundry-vermilion": {
+        "role": "primary",
+        "displayName": "Foundry Vermilion",
+        "canonical": "#c22d1e",
+        "tonalRamp": ["#450d08", "#6d160e", "#961f14", "#a32215", "#c22d1e", "#de5243", "#f29c93", "#fceceb"]
+      },
+      "prussian-ink": {
+        "role": "neutral",
+        "displayName": "Prussian Ink",
+        "canonical": "#121622",
+        "tonalRamp": ["#0a0c14", "#121622", "#1b2133", "#2b3550", "#454c61", "#6b7388", "#a8afc2", "#f5f7fa"]
+      },
+      "stone-ground": {
+        "role": "neutral",
+        "displayName": "Architectural Stone",
+        "canonical": "#e7e7e5",
+        "tonalRamp": ["#2c2c2a", "#45464b", "#595b61", "#808184", "#a8a8a1", "#d1d1cc", "#e7e7e5", "#f4f4f2"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Specimen Headline", "purpose": "Active typeface title in proofing stage header." },
+      "title": { "displayName": "Section Title", "purpose": "Best Sellers Index and Compare Proof Sheet headings." },
+      "body": { "displayName": "UI Body", "purpose": "Inputs, descriptions, empty and error states." },
+      "label": { "displayName": "Parameter Label", "purpose": "Uppercase control captions (minimum 12px)." },
+      "mono": { "displayName": "Tabular Mono", "purpose": "Ranks, WCAG ratios, hex codes, slider dimensions." }
+    },
+    "shadows": [
+      { "name": "none", "value": "none", "purpose": "Flat architectural bench; depth via 1px hairline rules and tonal surfaces." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Crisp exponential ease-out for state shifts (150ms fast / 220ms base)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "960px" },
+      { "name": "lg", "value": "1080px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Foundry Vermilion primary action used for Shuffle Pangram with inline shortcut keycap.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Shuffle Pangram <kbd class=\"ds-kbd\">R</kbd></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 17px; border: none; border-radius: 0; background: var(--accent, #c22d1e); color: #ffffff; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.19, 1, 0.22, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #a32215); } .ds-btn-primary:focus-visible { outline: 2px solid #c22d1e; outline-offset: 2px; } .ds-kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; font-family: monospace; font-size: 12px; background: rgba(18,22,34,0.32); border: 1px solid rgba(255,255,255,0.45); color: #ffffff; }"
+    },
+    {
+      "name": "Secondary Bench Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Sharp hairline action button for Pin, Copy Image URL, and Reset.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Copy Image URL</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; height: 33px; padding: 0 12px; border: 1px solid var(--rule-strong, #a8a8a1); border-radius: 0; background: var(--surface, #ffffff); color: var(--ink, #121622); font-size: 12.8px; font-weight: 600; cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-btn-secondary:hover { background: var(--surface-hover, #ecece9); border-color: var(--ink, #121622); } .ds-btn-secondary:focus-visible { outline: 2px solid #c22d1e; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "button-ink",
+      "description": "Joined 1px architectural segmented switch for Layout Mode and DPI.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn ds-seg-btn--active\" type=\"button\">Paragraph</button><button class=\"ds-seg-btn\" type=\"button\">Single Line</button><button class=\"ds-seg-btn\" type=\"button\">Specimen</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: 1px solid var(--rule-strong, #a8a8a1); background: var(--surface-subtle, #f4f4f2); } .ds-seg-btn { padding: 6px 10px; border: none; background: transparent; color: var(--ink-secondary, #45464b); font-size: 12.5px; font-weight: 600; cursor: pointer; } .ds-seg-btn + .ds-seg-btn { border-left: 1px solid var(--rule, #d1d1cc); } .ds-seg-btn:hover { color: #121622; background: #ecece9; } .ds-seg-btn--active { background: var(--ink, #121622); color: #f5f7fa; }"
+    },
+    {
+      "name": "Phrase Input",
+      "kind": "input",
+      "refersTo": "input-phrase",
+      "description": "Full-bleed workbench text field with inset bottom vermilion focus indicator.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Type custom text or shuffle a pangram…\" />",
+      "css": ".ds-input { width: 100%; min-height: 48px; padding: 11px 18px; border: 1px solid var(--rule, #d1d1cc); background: var(--surface, #ffffff); color: var(--ink, #121622); font-size: 15.6px; font-weight: 500; } .ds-input:focus { outline: none; background: var(--surface-subtle, #f4f4f2); box-shadow: inset 0 -2px 0 var(--accent, #c22d1e); }"
+    },
+    {
+      "name": "Ink Well Swatch",
+      "kind": "chip",
+      "refersTo": "button-primary",
+      "description": "Circular physical ink swatch with double-ring active registration indicator.",
+      "html": "<div class=\"ds-wells\"><button class=\"ds-well ds-well--active\" style=\"background:#0f172a\" aria-label=\"Slate Ink\"></button><button class=\"ds-well\" style=\"background:#c22d1e\" aria-label=\"Vermilion\"></button></div>",
+      "css": ".ds-wells { display: flex; gap: 8px; } .ds-well { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(18,22,34,0.22); cursor: pointer; transition: transform 150ms; } .ds-well:hover { transform: scale(1.12); } .ds-well--active { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #c22d1e; }"
+    },
+    {
+      "name": "Prussian Ink Topbar",
+      "kind": "nav",
+      "refersTo": "topbar-nav",
+      "description": "Sticky dark architectural command strip anchoring wordmark and workspace triggers.",
+      "html": "<header class=\"ds-topbar\"><span class=\"ds-wordmark\">FontPreview</span><span class=\"ds-sub\">MyFonts Specimen Bench</span></header>",
+      "css": ".ds-topbar { display: flex; align-items: baseline; gap: 12px; min-height: 54px; padding: 14px 20px; background: var(--shell-bg, #121622); color: #f5f7fa; border-bottom: 1px solid #2b3550; } .ds-wordmark { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; } .ds-sub { font-size: 13px; color: #b0b8cc; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Swiss Type Index & Proofing Bench",
+    "overview": "FontPreview borrows the visual restraint of a mid-century Swiss type foundry index drawer and proofing bench. Rather than wrapping typography controls in generic rounded SaaS cards on cool slate gray, the interface anchors itself with a deep Prussian ink command bar over a neutral architectural stone ground. Every working surface is a sharp-cornered white proofing sheet joined by crisp 1px hairline rules so the live MyFonts specimen PNGs lead from the first pixel.",
+    "keyCharacteristics": [
+      "Architectural 1px hairline grids replacing drop-shadowed SaaS cards",
+      "Deep Prussian ink sticky command bar anchoring workspace actions",
+      "Neutral drafting-stone ground separating proofing sheets without warm-cream or blue-slate drift",
+      "Action-only Foundry Vermilion reserved strictly for live interactive states and primary controls",
+      "Corner proofing crop marks and tabular specimen metadata framing live MyFonts PNG renders"
+    ],
+    "rules": [
+      {
+        "name": "The Action-Only Accent Rule",
+        "body": "Foundry Vermilion appears only on interactive focus, active selection, or the single primary shuffle action—never as decorative chrome or background fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The 12px Legibility Floor Rule",
+        "body": "No visible UI label, metadata readout, badge, or footer string drops below 0.75rem (12px).",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Shadow Bench Rule",
+        "body": "Containers carry no ambient drop shadows at rest. Separation comes strictly from 1px rules and surface contrast; interactive depth is communicated via crisp border intensification and tonal shifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do render every typeface preview and catalog thumbnail exclusively via the live MyFonts Render API (render.myfonts.net/fonts/font_rend.php).",
+      "Do keep tabular numerals (font-variant-numeric: tabular-nums) on all ranks, dimensions, contrast ratios, and counts.",
+      "Do use drawn 1.6px-stroke SVG icons from src/components/Icons/Icons.tsx for every UI affordance.",
+      "Do maintain >= 4.5:1 WCAG AA contrast and a 12px (0.75rem) minimum font size across all interactive and content-bearing text."
+    ],
+    "donts": [
+      "Don't introduce rounded drop-shadowed SaaS cards, blue pill buttons, or gradient icon tiles.",
+      "Don't drift the page ground toward warm beige/cream or cool Tailwind blue-slate; keep the neutral #e7e7e5 stone ramp.",
+      "Don't add Google Fonts or substitute local system fonts for MyFonts specimen previews.",
+      "Don't hide horizontal filter rows on mobile without visible wrap or scroll affordance."
+    ]
+  }
+}

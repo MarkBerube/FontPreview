@@ -47,14 +47,12 @@ describe('App integration', () => {
     let previewImg = screen.getByRole('img', { name: /Neue Helvetica preview:/i });
     expect(previewImg.getAttribute('src')).toContain('rt=Typography+Rules');
 
-    // Select Recoleta from the Best Sellers gallery
     await user.click(screen.getByRole('button', { name: /Select Recoleta/i }));
     expect(screen.getByRole('heading', { name: 'Recoleta' })).toBeInTheDocument();
 
     previewImg = screen.getByRole('img', { name: /Recoleta preview: Typography Rules/i });
     expect(previewImg.getAttribute('src')).toContain('id=84c3d373d44cf40fe3ceff6c92f46c5f');
 
-    // Shuffle clears custom text and picks a different pangram
     await user.click(screen.getByRole('button', { name: /Shuffle Pangram/i }));
     expect(input).toHaveValue('');
     previewImg = screen.getByRole('img', { name: /Recoleta preview:/i });
@@ -72,10 +70,8 @@ describe('App integration', () => {
       />,
     );
 
-    // Default ink is Slate Ink (#0f172a) on Light (#ffffff)
     expect(screen.getByTestId('selected-color-hex')).toHaveTextContent('#0F172A');
 
-    // Switching to Dark (#18181b) should automatically switch ink to Snow White (#f8fafc)
     await user.click(screen.getByRole('button', { name: 'Dark' }));
     expect(screen.getByTestId('selected-color-hex')).toHaveTextContent('#F8FAFC');
 
@@ -83,12 +79,10 @@ describe('App integration', () => {
     expect(darkImg.getAttribute('src')).toContain('fg=f8fafc');
     expect(darkImg.getAttribute('src')).toContain('bg=18181b');
 
-    // Picking a high-contrast accent color and switching to Paper keeps the accent color
     await user.click(screen.getByRole('button', { name: /Crimson/i }));
     await user.click(screen.getByRole('button', { name: 'Paper' }));
     expect(screen.getByTestId('selected-color-hex')).toHaveTextContent('#E11D48');
 
-    // Adjust sliders and layout mode
     fireEvent.change(screen.getByLabelText(/Font Size/i), { target: { value: '84' } });
     await user.click(screen.getByRole('button', { name: 'Single Line' }));
 
@@ -96,13 +90,50 @@ describe('App integration', () => {
     expect(adjustedImg.getAttribute('src')).toContain('rs=84');
     expect(adjustedImg.getAttribute('src')).toContain('t=s');
 
-    // Reset restores defaults
     await user.click(screen.getByRole('button', { name: /^Reset$/i }));
     expect(screen.getByTestId('selected-color-hex')).toHaveTextContent('#0F172A');
     const resetImg = screen.getByRole('img', { name: /Neue Helvetica preview:/i });
     expect(resetImg.getAttribute('src')).toContain('rs=56');
     expect(resetImg.getAttribute('src')).toContain('t=pc');
     expect(resetImg.getAttribute('src')).toContain('bg=ffffff');
+  });
+
+  it('supports pinning typefaces for side-by-side comparison and keyboard shortcuts', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <App
+        initialPangram="Initial pangram."
+        debounceMs={0}
+        apiUrl="https://render.test/font_rend.php"
+      />,
+    );
+
+    // Pin #1 via the stage button -> opens Compare Sheet automatically
+    await user.click(screen.getByRole('button', { name: /^Pin$/i }));
+    expect(screen.getByRole('heading', { name: /Side-by-Side Proof Sheet/i })).toBeInTheDocument();
+    expect(screen.getByText('1 / 4 pinned')).toBeInTheDocument();
+
+    // Pin #2 from the Best Sellers index ledger
+    await user.click(screen.getByRole('button', { name: /Pin Avenir Next to comparison/i }));
+    expect(screen.getByText('2 / 4 pinned')).toBeInTheDocument();
+
+    // Keyboard shortcuts: ] steps to next typeface, ? opens shortcut bar, Esc closes it
+    fireEvent.keyDown(window, { key: ']' });
+    expect(screen.getByRole('heading', { name: 'Avenir Next' })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: '[' });
+    expect(screen.getByRole('heading', { name: 'Neue Helvetica' })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: '?' });
+    expect(screen.getByRole('region', { name: /Keyboard shortcuts/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('region', { name: /Keyboard shortcuts/i })).not.toBeInTheDocument();
+
+    // Clear all pinned fonts
+    await user.click(screen.getByRole('button', { name: /Clear all/i }));
+    expect(screen.getByText('0 / 4 pinned')).toBeInTheDocument();
   });
 
   it('debounces rapid text changes before issuing new MyFonts image URLs', () => {
@@ -119,17 +150,16 @@ describe('App integration', () => {
     const input = screen.getByLabelText(/Custom preview text/i);
     fireEvent.change(input, { target: { value: 'Quick' } });
 
-    // Before debounce window elapses, image still shows initial text
-    expect(screen.getByRole('img', { name: /Neue Helvetica preview:/i }).getAttribute('src')).toContain(
-      'rt=Initial+pangram.',
-    );
+    expect(
+      screen.getByRole('img', { name: /Neue Helvetica preview:/i }).getAttribute('src'),
+    ).toContain('rt=Initial+pangram.');
 
     act(() => {
       vi.advanceTimersByTime(200);
     });
 
-    expect(screen.getByRole('img', { name: /Neue Helvetica preview:/i }).getAttribute('src')).toContain(
-      'rt=Quick',
-    );
+    expect(
+      screen.getByRole('img', { name: /Neue Helvetica preview:/i }).getAttribute('src'),
+    ).toContain('rt=Quick');
   });
 });

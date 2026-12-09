@@ -1,11 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { DEFAULT_RENDER_SETTINGS } from '../../data/fonts';
+import { DEFAULT_RENDER_SETTINGS, QUICK_PHRASES } from '../../data/fonts';
 import { RenderControls } from './RenderControls';
 
 describe('RenderControls', () => {
-  it('handles custom text input and clear button', async () => {
+  it('handles custom text input, quick phrases, and clear button', async () => {
     const user = userEvent.setup();
     const onCustomTextChange = vi.fn();
 
@@ -25,6 +25,9 @@ describe('RenderControls', () => {
     const input = screen.getByLabelText(/Custom preview text/i);
     await user.type(input, 'Hi');
     expect(onCustomTextChange).toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: QUICK_PHRASES[0].label }));
+    expect(onCustomTextChange).toHaveBeenLastCalledWith(QUICK_PHRASES[0].text);
 
     rerender(
       <RenderControls
