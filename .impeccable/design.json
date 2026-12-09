@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T07:45:00Z",
+  "generatedAt": "2026-12-09T15:35:00Z",
   "title": "Design System: FontPreview",
   "extensions": {
     "colorMeta": {
@@ -120,7 +120,7 @@
       }
     ],
     "dos": [
-      "Do render every typeface preview and catalog thumbnail exclusively via the live MyFonts Render API (render.myfonts.net/fonts/font_rend.php).",
+      "Do render every typeface preview and catalog thumbnail exclusively via the live MyFonts Render API (https://render.myfonts.net/fonts/font_rend.php).",
       "Do keep tabular numerals (font-variant-numeric: tabular-nums) on all ranks, dimensions, contrast ratios, and counts.",
       "Do use drawn 1.6px-stroke SVG icons from src/components/Icons/Icons.tsx for every UI affordance.",
       "Do maintain >= 4.5:1 WCAG AA contrast and a 12px (0.75rem) minimum font size across all interactive and content-bearing text."
